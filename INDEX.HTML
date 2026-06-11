@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex CT Scan & Maternity Centre – Katihar, Bihar</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+
+        .hidden-panel { display: none !important; }
+
+        /* Hero */
+        .hero-section {
+            background-color: #0f1e2d;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 20% 60%, rgba(13,148,136,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 30%, rgba(9,25,40,0.9) 0%, transparent 70%),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 60px,
+                    rgba(255,255,255,0.012) 60px,
+                    rgba(255,255,255,0.012) 61px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 80px,
+                    rgba(255,255,255,0.008) 80px,
+                    rgba(255,255,255,0.008) 81px
+                );
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, rgba(15,30,45,0.4));
+            pointer-events: none;
+        }
+
+        /* Animated pulse dot */
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.4); }
+        }
+        .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+        /* Service card image */
+        .svc-img {
+            height: 190px;
+            overflow: hidden;
+            position: relative;
+        }
+        .svc-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Check circle */
+        .check-circle {
+            width: 20px; height: 20px;
+            background: #0d9488;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Team section */
+        .team-section {
+            background: linear-gradient(135deg, #0f7270 0%, #0d9488 50%, #0e7e72 100%);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 200;
+            display: flex; align-items: center; justify-content: center;
+            padding: 1rem;
+        }
+
+        /* Gallery thumbnail active */
+        .gtab-active {
+            border-color: #0d9488 !important;
+            color: #0d9488 !important;
+            opacity: 1;
+        }
+        .gtab-inactive {
+            border-color: #e2e8f0;
+            color: #64748b;
+            opacity: 0.75;
+        }
+        .gtab-inactive:hover { opacity: 1; }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans">
+
+<!-- ===================== STICKY NAVBAR ===================== -->
+<header class="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div>
+            <div class="text-lg font-bold text-teal-600 leading-tight">Apex CT Scan</div>
+            <div class="text-xs text-slate-500 font-medium tracking-widest uppercase">& Maternity Centre</div>
+        </div>
+        <div class="flex items-center gap-3">
+            <button onclick="showAdminPanel()" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-teal-600 transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Admin
+            </button>
+            <a href="tel:+917488738051" class="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-full text-sm font-semibold hover:bg-teal-700 transition shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.69l3-.01a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.27a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+                Call Now
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ===================== ADMIN PANEL ===================== -->
+<div id="adminPanel" class="hidden-panel bg-slate-900 text-white py-8 px-4 border-b border-slate-700">
+    <div class="max-w-5xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-teal-400">Patient Bookings Dashboard</h2>
+            <button onclick="hideAdminPanel()" class="text-sm text-slate-400 hover:text-white cursor-pointer transition">✕ Close</button>
+        </div>
+
+        <div id="adminLoginForm" class="max-w-sm mx-auto bg-slate-800 p-6 rounded-2xl border border-slate-700">
+            <p class="text-sm mb-4 text-slate-300 text-center font-medium">Authorized Admin Access Only</p>
+            <div class="space-y-3">
+                <input type="email" id="adminEmail" class="w-full p-2.5 rounded-xl bg-slate-700 text-white border border-slate-600 text-sm focus:outline-none focus:border-teal-500" placeholder="Admin Email ID">
+                <input type="password" id="adminPassword" class="w-full p-2.5 rounded-xl bg-slate-700 text-white border border-slate-600 text-sm focus:outline-none focus:border-teal-500" placeholder="Password">
+                <button onclick="checkAdminLogin()" class="w-full py-2.5 bg-teal-600 rounded-xl text-white font-semibold hover:bg-teal-700 transition cursor-pointer text-sm">Login</button>
+            </div>
+            <p id="loginError" class="hidden-panel text-red-400 text-xs mt-3 text-center">Invalid Email or Password!</p>
+            <div class="mt-4 pt-4 border-t border-slate-700 text-center">
+                <p class="text-xs text-slate-400 mb-2">New administrator?</p>
+                <button onclick="showAdminRegister()" class="text-sm text-teal-400 hover:text-teal-300 font-semibold cursor-pointer transition">Register New Admin</button>
+            </div>
+        </div>
+
+        <div id="adminRegisterForm" class="hidden-panel max-w-sm mx-auto bg-slate-800 p-6 rounded-2xl border border-slate-700">
+            <p class="text-sm mb-4 text-slate-300 text-center font-medium">Register New Admin Account</p>
+            <div class="space-y-3">
+                <input type="email" id="regAdminEmail" class="w-full p-2.5 rounded-xl bg-slate-700 text-white border border-slate-600 text-sm focus:outline-none focus:border-teal-500" placeholder="New Admin Email ID" required>
+                <input type="password" id="regAdminPassword" class="w-full p-2.5 rounded-xl bg-slate-700 text-white border border-slate-600 text-sm focus:outline-none focus:border-teal-500" placeholder="Password" required>
+                <input type="password" id="regAdminConfirmPassword" class="w-full p-2.5 rounded-xl bg-slate-700 text-white border border-slate-600 text-sm focus:outline-none focus:border-teal-500" placeholder="Confirm Password" required>
+                <button onclick="submitAdminRegister()" class="w-full py-2.5 bg-teal-600 rounded-xl text-white font-semibold hover:bg-teal-700 transition cursor-pointer text-sm">Register</button>
+            </div>
+            <p id="registerError" class="hidden-panel text-red-400 text-xs mt-3 text-center"></p>
+            <p id="registerSuccess" class="hidden-panel text-green-400 text-xs mt-3 text-center">Registration Successful! You can now log in.</p>
+            <div class="mt-4 pt-4 border-t border-slate-700 text-center">
+                <button onclick="showAdminLogin()" class="text-sm text-teal-400 hover:text-teal-300 font-semibold cursor-pointer transition">Back to Login</button>
+            </div>
+        </div>
+
+        <div id="adminDashboard" class="hidden-panel">
+            <div class="flex justify-between items-center mb-3">
+                <span class="text-sm text-slate-300 font-medium">All Patient Bookings</span>
+                <button onclick="clearAllBookings()" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Clear All</button>
+            </div>
+            <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-x-auto">
+                <table class="w-full text-sm min-w-[640px]">
+                    <thead>
+                        <tr class="border-b border-slate-700 text-teal-400 font-semibold text-xs uppercase tracking-wide">
+                            <th class="p-3 text-left">Patient Name</th>
+                            <th class="p-3 text-left">Age</th>
+                            <th class="p-3 text-left">Gender</th>
+                            <th class="p-3 text-left">Mobile</th>
+                            <th class="p-3 text-left">Scan / Investigation</th>
+                            <th class="p-3 text-left">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody"></tbody>
+                </table>
+                <p id="noBookings" class="hidden-panel text-center text-slate-500 py-8 text-sm">No bookings yet.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== HERO SECTION ===================== -->
+<section class="hero-section flex items-center" id="home">
+    <div class="max-w-6xl mx-auto px-6 py-24 w-full relative z-10">
+        <div class="max-w-xl">
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-teal-500/40 bg-teal-500/10 text-teal-300 text-xs font-medium mb-7">
+                <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-teal-400 flex-shrink-0"></span>
+                Trusted Diagnostics in Katihar, Bihar
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-snug mb-5">
+                APEX CT Scan &amp;<br>
+                <span class="text-teal-400">Maternity Centre</span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8 max-w-md">
+                A unit of Apex Radio-Diagnostic Centre. 96 Slice CT Scan, 3D/4D Ultrasound, Colour Doppler, Digital X-Ray and complete maternity care under one roof.
+            </p>
+
+            <div class="flex flex-wrap gap-3 mb-10">
+                <button onclick="openBookingModal()" class="flex items-center gap-2 px-6 py-3 bg-teal-600 text-white rounded-full font-semibold hover:bg-teal-500 transition shadow-lg text-sm">
+                    Book a Scan
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+                <a href="#services" class="flex items-center gap-2 px-6 py-3 bg-white/10 border border-white/25 text-white rounded-full font-semibold hover:bg-white/20 transition text-sm backdrop-blur-sm">
+                    Our Services
+                </a>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+                <span class="flex items-center gap-2 px-3 py-2 bg-black/30 backdrop-blur-sm rounded-full text-xs text-slate-200 border border-white/10">
+                    <svg class="w-3.5 h-3.5 text-teal-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.69l3-.01a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.27a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+                    +91 74887 38051
+                </span>
+                <span class="flex items-center gap-2 px-3 py-2 bg-black/30 backdrop-blur-sm rounded-full text-xs text-slate-200 border border-white/10">
+                    <svg class="w-3.5 h-3.5 text-teal-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Open Daily · 9 AM – 5 PM
+                </span>
+                <span class="flex items-center gap-2 px-3 py-2 bg-black/30 backdrop-blur-sm rounded-full text-xs text-slate-200 border border-white/10">
+                    <svg class="w-3.5 h-3.5 text-teal-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    MG Road, Katihar
+                </span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SERVICES SECTION ===================== -->
+<section id="services" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <div class="text-center mb-14">
+            <p class="text-xs font-semibold text-teal-600 uppercase tracking-widest mb-2">WHAT WE OFFER</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">Our Premium Services</h2>
+            <p class="text-slate-500 text-sm max-w-md mx-auto">State-of-the-art diagnostic imaging and comprehensive maternity healthcare.</p>
+        </div>
+
+        <!-- 3 Main Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+
+            <!-- CT Scan -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="svc-img">
+                    <img src="images/IMG-20260605-WA0003.jpg" alt="96 Slice CT Scan Machine – Siemens Healthineers">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h3 class="font-bold text-slate-900">96 Slice CT Scan</h3>
+                    </div>
+                    <p class="text-slate-500 text-xs mb-4 leading-relaxed">AI-enabled high-resolution imaging for precise diagnosis.</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Head, Chest &amp; Abdomen CT</li>
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Pelvis, Spine &amp; KUB CT</li>
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Any Special CT Scan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ultrasound -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="svc-img">
+                    <img src="images/IMG-20260605-WA0006.jpg" alt="3D/4D Ultrasound & Colour Doppler Suite">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h3 class="font-bold text-slate-900">3D / 4D Ultrasound</h3>
+                    </div>
+                    <p class="text-slate-500 text-xs mb-3 leading-relaxed">Advanced real-time foetal and abdominal imaging.</p>
+                    <ul class="space-y-1.5 text-sm text-slate-600 mb-4">
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Whole, Upper &amp; Lower Abdomen</li>
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Level-2, NT Scan &amp; Cranium</li>
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Bio-Physical Profile</li>
+                    </ul>
+                    <div class="border-t border-slate-100 pt-3">
+                        <p class="text-xs font-bold text-teal-600 uppercase tracking-wider mb-2">Colour Doppler</p>
+                        <ul class="space-y-1.5 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Arterial / Venous</li>
+                            <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>USG Neck</li>
+                            <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Any Special USG</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- X-Ray -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="svc-img">
+                    <img src="images/IMG-20260605-WA0007.jpg" alt="Digital X-Ray Room">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h3 class="font-bold text-slate-900">Digital X-Ray</h3>
+                    </div>
+                    <p class="text-slate-500 text-xs mb-4 leading-relaxed">High-clarity instant digital radiography.</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Chest &amp; Spine X-Ray</li>
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Extremity Radiography</li>
+                        <li class="flex items-start gap-2"><span class="text-teal-500 font-bold">•</span>Instant Digital Reports</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 4 Small Feature Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <div class="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center mb-3">
+                    <svg class="w-4 h-4 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <h4 class="font-semibold text-slate-800 text-sm mb-1">Maternity Care</h4>
+                <p class="text-xs text-slate-500">Antenatal · Delivery · Postnatal</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <div class="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center mb-3">
+                    <svg class="w-4 h-4 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <h4 class="font-semibold text-slate-800 text-sm mb-1">Colour Doppler</h4>
+                <p class="text-xs text-slate-500">Advanced vascular imaging</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <div class="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center mb-3">
+                    <svg class="w-4 h-4 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h4 class="font-semibold text-slate-800 text-sm mb-1">OPD Consultation</h4>
+                <p class="text-xs text-slate-500">Expert gynaecology consults</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <div class="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center mb-3">
+                    <svg class="w-4 h-4 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h4 class="font-semibold text-slate-800 text-sm mb-1">Export Reporting</h4>
+                <p class="text-xs text-slate-500">Download &amp; export digital reports</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== ABOUT SECTION ===================== -->
+<section id="about" class="py-20 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4">
+
+        <div class="text-center mb-8">
+            <p class="text-xs font-semibold text-teal-600 uppercase tracking-widest mb-2">ABOUT US</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Advanced Diagnostics &amp; Compassionate<br class="hidden sm:block"> Maternity Care</h2>
+            <div class="inline-block px-4 py-1.5 bg-teal-50 text-teal-700 text-xs font-semibold rounded-full border border-teal-200">
+                Trusted by Families Across Katihar
+            </div>
+        </div>
+
+        <div class="text-slate-600 text-sm leading-relaxed space-y-4">
+            <p>Established as a premier unit of Apex Radio-Diagnostic Centre, <strong class="text-slate-800">APEX CT Scan &amp; Maternity Centre</strong> stands as one of the most reliable healthcare destinations in Katihar, Bihar. Our centre was founded with a clear mission — to bring world-class diagnostic imaging and complete maternity care within reach of every family in the region, without the need to travel to larger cities.</p>
+            <p>We combine cutting-edge medical technology with a deeply patient-first philosophy. Our facility is equipped with an <strong class="text-slate-800">AI-enabled 96 Slice CT Scanner</strong> that delivers exceptionally detailed cross-sectional images in minutes, enabling rapid and accurate diagnosis for a wide range of conditions. Our <strong class="text-slate-800">3D/4D Ultrasound</strong> systems offer expecting parents a remarkable window into their baby's development, while our Colour Doppler and Digital X-Ray services ensure comprehensive vascular and skeletal evaluation under one roof.</p>
+            <p>Our maternity wing is designed to provide safe, comfortable and personalised care at every stage — from early antenatal check-ups and advanced foetal monitoring to labour, delivery and postnatal recovery. Led by experienced obstetricians and supported by trained nursing staff, we prioritise both the mother's wellbeing and the baby's health with utmost dedication.</p>
+            <p>Every patient who walks through our doors is treated with respect, transparency and warmth. We maintain stringent hygiene protocols, offer same-day reporting for most investigations, and keep our services affordably priced so that quality healthcare is never out of reach. It is this commitment to excellence that has earned us the trust of hundreds of families across Katihar and neighbouring districts.</p>
+        </div>
+
+        <!-- Facility photos -->
+        <div class="grid grid-cols-2 gap-4 mt-10">
+            <div class="rounded-2xl overflow-hidden" style="height:210px;">
+                <img src="images/IMG-20260605-WA0004.jpg" alt="Consultation Room" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden" style="height:210px;">
+                <img src="images/IMG-20260605-WA0009.jpg" alt="Doctor's Cabin" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== WHY CHOOSE SECTION ===================== -->
+<section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+
+        <p class="text-xs font-semibold text-teal-600 uppercase tracking-widest mb-2">WHY US</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Why Choose Apex?</h2>
+        <p class="text-slate-500 text-sm leading-relaxed mb-8 max-w-xl">Every patient who walks through our doors is treated with respect, transparency and warmth. We maintain stringent hygiene protocols, offer same-day reporting for most investigations, and keep our services affordably priced so that quality healthcare is never out of reach.</p>
+
+        <div class="space-y-4 mb-10">
+            <div class="flex items-start gap-3">
+                <div class="check-circle mt-0.5">
+                    <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="text-sm text-slate-700">AI-enabled 96 Slice CT Scanner for fast, precise diagnosis</span>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="check-circle mt-0.5">
+                    <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="text-sm text-slate-700">3D/4D Ultrasound with advanced foetal imaging capabilities</span>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="check-circle mt-0.5">
+                    <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="text-sm text-slate-700">Complete maternity care — antenatal, delivery &amp; postnatal</span>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="check-circle mt-0.5">
+                    <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="text-sm text-slate-700">In-house experienced radiologists and obstetricians</span>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="check-circle mt-0.5">
+                    <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="text-sm text-slate-700">Same-day digital reports with instant export &amp; download facility</span>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="check-circle mt-0.5">
+                    <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="text-sm text-slate-700">Strict infection control, hygienic and patient-friendly environment</span>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="check-circle mt-0.5">
+                    <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="text-sm text-slate-700">Affordable, transparent pricing with no hidden charges</span>
+            </div>
+        </div>
+
+        <button onclick="openBookingModal()" class="inline-flex items-center gap-2 px-6 py-3 bg-teal-600 text-white rounded-full font-semibold hover:bg-teal-700 transition shadow-md text-sm">
+            Book an Appointment
+        </button>
+
+    </div>
+</section>
+
+<!-- ===================== FACILITY GALLERY ===================== -->
+<section id="facility" class="py-20 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-4">
+
+        <div class="text-center mb-10">
+            <p class="text-xs font-semibold text-teal-600 uppercase tracking-widest mb-2">OUR FACILITY</p>
+            <h2 class="text-3xl font-bold text-slate-900">A Modern, Hygienic Environment</h2>
+        </div>
+
+        <!-- Tab buttons -->
+        <div class="flex flex-wrap gap-3 justify-center mb-6">
+            <button id="gtab-0" onclick="switchGallery(0)" class="gtab-active px-4 py-2 rounded-xl text-sm font-medium bg-white border-2 transition whitespace-nowrap shadow-sm">CT Scan Suite</button>
+            <button id="gtab-1" onclick="switchGallery(1)" class="gtab-inactive px-4 py-2 rounded-xl text-sm font-medium bg-white border-2 transition whitespace-nowrap">Consultation Room</button>
+            <button id="gtab-2" onclick="switchGallery(2)" class="gtab-inactive px-4 py-2 rounded-xl text-sm font-medium bg-white border-2 transition whitespace-nowrap">Doctor's Cabin</button>
+            <button id="gtab-3" onclick="switchGallery(3)" class="gtab-inactive px-4 py-2 rounded-xl text-sm font-medium bg-white border-2 transition whitespace-nowrap">Digital X-Ray Room</button>
+        </div>
+
+        <!-- Gallery display -->
+        <div class="rounded-2xl overflow-hidden shadow-sm" style="height:320px;">
+            <div id="gslide-0" class="w-full h-full">
+                <img src="images/IMG-20260605-WA0003.jpg" alt="CT Scan Suite" class="w-full h-full object-cover">
+            </div>
+            <div id="gslide-1" class="hidden-panel w-full h-full">
+                <img src="images/IMG-20260605-WA0005.jpg" alt="Consultation Room" class="w-full h-full object-cover">
+            </div>
+            <div id="gslide-2" class="hidden-panel w-full h-full">
+                <img src="images/IMG-20260605-WA0008.jpg" alt="Doctor's Cabin" class="w-full h-full object-cover">
+            </div>
+            <div id="gslide-3" class="hidden-panel w-full h-full">
+                <img src="images/IMG-20260605-WA0007.jpg" alt="Digital X-Ray Room" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== TEAM SECTION ===================== -->
+<section id="team" class="py-20 team-section">
+    <div class="max-w-5xl mx-auto px-4">
+
+        <div class="text-center mb-12">
+            <p class="text-xs font-semibold text-teal-200 uppercase tracking-widest mb-2">OUR TEAM</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Meet Our Specialists</h2>
+            <p class="text-teal-100/70 text-sm">Experienced doctors dedicated to your care.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+
+            <!-- Dr. Kunal Singh -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 flex items-start gap-4">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">K</div>
+                <div>
+                    <h3 class="font-bold text-white mb-0.5">Dr. Kunal Singh</h3>
+                    <p class="text-teal-200 text-xs mb-3">Consultant Radiologist</p>
+                    <span class="inline-block bg-white/15 text-white/90 text-xs px-3 py-1 rounded-full border border-white/20">MBBS, MD (Radiodiagnosis)</span>
+                </div>
+            </div>
+
+            <!-- Dr. Aishwarya Singh -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 flex items-start gap-4">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">A</div>
+                <div>
+                    <h3 class="font-bold text-white mb-0.5">Dr. Aishwarya Singh</h3>
+                    <p class="text-teal-200 text-xs mb-3">Maternity &amp; Women's Health</p>
+                    <span class="inline-block bg-white/15 text-white/90 text-xs px-3 py-1 rounded-full border border-white/20">MBBS, MS (Obstetrics &amp; Gynaecology)</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CONTACT SECTION ===================== -->
+<section id="contact" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+
+        <div class="text-center mb-12">
+            <p class="text-xs font-semibold text-teal-600 uppercase tracking-widest mb-2">GET IN TOUCH</p>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">Visit or Contact Us</h2>
+            <p class="text-slate-500 text-sm">We are here to help. Reach out for appointments or queries.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+
+            <div class="bg-white border border-slate-100 shadow-sm rounded-2xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 bg-teal-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">ADDRESS</p>
+                    <p class="text-sm text-slate-700">Old SBI Gali, MG Road<br>Katihar, Bihar 854105</p>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-100 shadow-sm rounded-2xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 bg-teal-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.69l3-.01a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.27a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">PHONE</p>
+                    <p class="text-sm text-slate-700">+91 74887 38051</p>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-100 shadow-sm rounded-2xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 bg-teal-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">HOURS</p>
+                    <p class="text-sm text-slate-700">Open all days · 9:00 AM – 5:00 PM</p>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-100 shadow-sm rounded-2xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 bg-teal-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">EMAIL</p>
+                    <p class="text-sm text-slate-700">drsinghkunal181@gmail.com</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center">
+            <a href="tel:+917488738051" class="inline-flex items-center gap-2 px-8 py-3 bg-teal-600 text-white rounded-full font-semibold hover:bg-teal-700 transition shadow-md text-sm">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.69l3-.01a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.27a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+                Call Now to Book
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-slate-900 text-white pt-12 pb-6 px-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+
+            <!-- Brand -->
+            <div>
+                <div class="text-base font-bold text-white leading-tight mb-3">Apex CT Scan &amp;<br>Maternity Centre</div>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">A unit of Apex Radio-Diagnostic Centre. Providing high-quality diagnostics and complete maternity care under one roof in Katihar.</p>
+                <div class="text-teal-400 text-xs font-semibold">Trusted Diagnostics in Katihar</div>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h4 class="font-semibold text-white text-sm mb-4">Contact Information</h4>
+                <div class="space-y-3 text-xs text-slate-400">
+                    <div class="flex items-start gap-2">
+                        <svg class="w-3.5 h-3.5 text-teal-500 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Old SBI Gali, MG Road, Katihar, Bihar 854105
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-teal-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.69l3-.01a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.27a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+                        +91 74887 38051
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-teal-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        drsinghkunal181@gmail.com
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hours -->
+            <div>
+                <h4 class="font-semibold text-white text-sm mb-4">Opening Hours</h4>
+                <div class="flex justify-between text-xs text-slate-400 mb-4">
+                    <span>Monday – Sunday</span>
+                    <span class="text-white font-semibold">9:00 AM – 5:00 PM</span>
+                </div>
+                <div class="bg-yellow-900/30 border border-yellow-700/40 rounded-xl px-3 py-2.5 flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 text-yellow-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span class="text-xs text-yellow-400 font-semibold">Same-day reports available</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-6 text-center space-y-2">
+            <p class="text-red-400/80 text-xs">Note: Ultrasound scan and X-ray are done at Apex Radio Diagnostics Center, Binodpur Katihar</p>
+            <p class="text-slate-600 text-xs">© 2026 Apex CT Scan &amp; Maternity Centre. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ===================== BOOKING MODAL ===================== -->
+<div id="bookingModal" class="hidden-panel modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 relative max-h-screen overflow-y-auto">
+        <div class="flex justify-between items-start mb-5">
+            <div>
+                <h3 class="text-lg font-bold text-slate-900">Book a Scan / Appointment</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Fill in correct information for booking verification.</p>
+            </div>
+            <button onclick="closeBookingModal()" class="text-slate-400 hover:text-slate-700 transition cursor-pointer ml-4 flex-shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" xmlns="http://www.w3.org/2000/svg"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <form id="patientBookingForm" onsubmit="savePatientBooking(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Patient Name</label>
+                <input type="text" id="pName" required class="w-full p-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:outline-none focus:border-teal-500 focus:bg-white transition" placeholder="Full Name">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Age</label>
+                    <input type="number" id="pAge" required min="1" max="120" class="w-full p-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:outline-none focus:border-teal-500 focus:bg-white transition" placeholder="Years">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Gender</label>
+                    <select id="pGender" class="w-full p-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:outline-none focus:border-teal-500 focus:bg-white transition">
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number</label>
+                <input type="tel" id="pPhone" required pattern="[0-9]{10}" class="w-full p-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:outline-none focus:border-teal-500 focus:bg-white transition" placeholder="10-digit Phone Number">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Select Scan / Investigation</label>
+                <select id="pScanType" class="w-full p-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:outline-none focus:border-teal-500 focus:bg-white transition">
+                    <optgroup label="96 Slice C.T. SCAN">
+                        <option>CT Brain Plain / Contrast</option>
+                        <option>CT Whole Abdomen</option>
+                        <option>CT Lower Abdomen</option>
+                        <option>CT Upper Abdomen</option>
+                        <option>HRCT Thorax</option>
+                        <option>CT Urography</option>
+                        <option>CT KUB</option>
+                        <option>Any Special CT Scan</option>
+                    </optgroup>
+                    <optgroup label="3D/4D Ultrasound & Colour Doppler">
+                        <option>Whole Abdomen USG</option>
+                        <option>Lower Abdomen USG</option>
+                        <option>Upper Abdomen USG</option>
+                        <option>Level-2 Scan</option>
+                        <option>Bio-Physical Profile</option>
+                        <option>NT Scan</option>
+                        <option>Cranium</option>
+                        <option>Colour Doppler – Arterial / Venous</option>
+                        <option>USG Neck</option>
+                        <option>Any Special USG / ECHO</option>
+                    </optgroup>
+                    <optgroup label="Digital X-Ray (D.R.)">
+                        <option>Chest &amp; Spine X-Ray</option>
+                        <option>Extremity Radiography</option>
+                        <option>I.V.P / H.S.G. / M.C.U</option>
+                        <option>Sinogram / Barium Studies</option>
+                    </optgroup>
+                    <optgroup label="Maternity Care">
+                        <option>Antenatal Check-up</option>
+                        <option>Delivery</option>
+                        <option>Postnatal Care</option>
+                        <option>OPD Consultation</option>
+                    </optgroup>
+                </select>
+            </div>
+            <button type="submit" class="w-full py-3 bg-teal-600 text-white font-semibold rounded-xl shadow hover:bg-teal-700 transition cursor-pointer text-sm">Submit Booking</button>
+        </form>
+
+        <div id="successToast" class="hidden-panel mt-4 p-3 bg-green-50 text-green-700 text-xs rounded-xl text-center font-semibold border border-green-200">
+            ✓ Appointment Added Successfully!
+        </div>
+    </div>
+</div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+    const ALLOWED_ADMIN_EMAIL = "Drsinghkunal181@gmail.com";
+    const ALLOWED_ADMIN_PASSWORD = "admin";
+
+    // --- Admin Panel ---
+    function showAdminPanel() {
+        document.getElementById('adminPanel').classList.remove('hidden-panel');
+        document.getElementById('adminLoginForm').classList.remove('hidden-panel');
+        document.getElementById('adminRegisterForm').classList.add('hidden-panel');
+        document.getElementById('adminDashboard').classList.add('hidden-panel');
+        document.getElementById('loginError').classList.add('hidden-panel');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideAdminPanel() {
+        document.getElementById('adminPanel').classList.add('hidden-panel');
+    }
+
+    function showAdminRegister() {
+        document.getElementById('adminLoginForm').classList.add('hidden-panel');
+        document.getElementById('adminRegisterForm').classList.remove('hidden-panel');
+        document.getElementById('registerError').classList.add('hidden-panel');
+        document.getElementById('registerSuccess').classList.add('hidden-panel');
+        document.getElementById('regAdminEmail').value = '';
+        document.getElementById('regAdminPassword').value = '';
+        document.getElementById('regAdminConfirmPassword').value = '';
+    }
+
+    function showAdminLogin() {
+        document.getElementById('adminRegisterForm').classList.add('hidden-panel');
+        document.getElementById('adminLoginForm').classList.remove('hidden-panel');
+        document.getElementById('loginError').classList.add('hidden-panel');
+        document.getElementById('adminEmail').value = '';
+        document.getElementById('adminPassword').value = '';
+    }
+
+    function submitAdminRegister() {
+        const email = document.getElementById('regAdminEmail').value.trim();
+        const pass = document.getElementById('regAdminPassword').value;
+        const confirmPass = document.getElementById('regAdminConfirmPassword').value;
+        const err = document.getElementById('registerError');
+        const success = document.getElementById('registerSuccess');
+
+        err.classList.add('hidden-panel');
+        success.classList.add('hidden-panel');
+
+        if (!email || !pass || !confirmPass) {
+            err.textContent = "All fields are required!";
+            err.classList.remove('hidden-panel');
+            return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            err.textContent = "Please enter a valid email address!";
+            err.classList.remove('hidden-panel');
+            return;
+        }
+
+        if (pass.length < 4) {
+            err.textContent = "Password must be at least 4 characters!";
+            err.classList.remove('hidden-panel');
+            return;
+        }
+
+        if (pass !== confirmPass) {
+            err.textContent = "Passwords do not match!";
+            err.classList.remove('hidden-panel');
+            return;
+        }
+
+        if (email.toLowerCase() === ALLOWED_ADMIN_EMAIL.toLowerCase()) {
+            err.textContent = "This email is already registered!";
+            err.classList.remove('hidden-panel');
+            return;
+        }
+
+        const admins = JSON.parse(localStorage.getItem('apexAdmins') || '[]');
+        const exists = admins.some(admin => admin.email.toLowerCase() === email.toLowerCase());
+        if (exists) {
+            err.textContent = "This email is already registered!";
+            err.classList.remove('hidden-panel');
+            return;
+        }
+
+        admins.push({ email, password: pass });
+        localStorage.setItem('apexAdmins', JSON.stringify(admins));
+
+        success.classList.remove('hidden-panel');
+        setTimeout(() => {
+            showAdminLogin();
+            document.getElementById('adminEmail').value = email;
+        }, 1500);
+    }
+
+    function checkAdminLogin() {
+        const email = document.getElementById('adminEmail').value.trim();
+        const pass = document.getElementById('adminPassword').value;
+        const err = document.getElementById('loginError');
+
+        let isValid = (email === ALLOWED_ADMIN_EMAIL && pass === ALLOWED_ADMIN_PASSWORD);
+
+        if (!isValid) {
+            const admins = JSON.parse(localStorage.getItem('apexAdmins') || '[]');
+            isValid = admins.some(admin => admin.email.toLowerCase() === email.toLowerCase() && admin.password === pass);
+        }
+
+        if (isValid) {
+            err.classList.add('hidden-panel');
+            document.getElementById('adminLoginForm').classList.add('hidden-panel');
+            document.getElementById('adminDashboard').classList.remove('hidden-panel');
+            renderAdminTable();
+        } else {
+            err.classList.remove('hidden-panel');
+        }
+    }
+
+    // Allow Enter key in password field
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('adminPassword').addEventListener('keydown', e => {
+            if (e.key === 'Enter') checkAdminLogin();
+        });
+        
+        // Also allow Enter key in confirm password field of register form
+        const confirmField = document.getElementById('regAdminConfirmPassword');
+        if (confirmField) {
+            confirmField.addEventListener('keydown', e => {
+                if (e.key === 'Enter') submitAdminRegister();
+            });
+        }
+    });
+
+    function renderAdminTable() {
+        const bookings = JSON.parse(localStorage.getItem('apexBookings') || '[]');
+        const tbody = document.getElementById('bookingsTableBody');
+        const none = document.getElementById('noBookings');
+
+        if (!bookings.length) {
+            tbody.innerHTML = '';
+            none.classList.remove('hidden-panel');
+            return;
+        }
+        none.classList.add('hidden-panel');
+        tbody.innerHTML = bookings.map(b => `
+            <tr class="border-b border-slate-700 hover:bg-slate-700/20 transition">
+                <td class="p-3 text-white font-medium">${b.name}</td>
+                <td class="p-3 text-slate-300">${b.age}</td>
+                <td class="p-3 text-slate-300">${b.gender}</td>
+                <td class="p-3 text-slate-300">${b.phone}</td>
+                <td class="p-3 text-teal-300">${b.scan}</td>
+                <td class="p-3 text-slate-500 text-xs">${b.date || ''}</td>
+            </tr>
+        `).join('');
+    }
+
+    function clearAllBookings() {
+        if (confirm('Are you sure you want to delete all bookings?')) {
+            localStorage.removeItem('apexBookings');
+            renderAdminTable();
+        }
+    }
+
+    // --- Booking Modal ---
+    function openBookingModal() {
+        document.getElementById('bookingModal').classList.remove('hidden-panel');
+        document.getElementById('successToast').classList.add('hidden-panel');
+        document.getElementById('patientBookingForm').reset();
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+        document.getElementById('bookingModal').classList.add('hidden-panel');
+        document.body.style.overflow = '';
+    }
+
+    document.getElementById('bookingModal').addEventListener('click', function(e) {
+        if (e.target === this) closeBookingModal();
+    });
+
+    function savePatientBooking(e) {
+        e.preventDefault();
+        const booking = {
+            uid: Date.now(),
+            name: document.getElementById('pName').value,
+            age: document.getElementById('pAge').value,
+            gender: document.getElementById('pGender').value,
+            phone: document.getElementById('pPhone').value,
+            scan: document.getElementById('pScanType').value,
+            date: new Date().toLocaleDateString('en-IN')
+        };
+        const all = JSON.parse(localStorage.getItem('apexBookings') || '[]');
+        all.push(booking);
+        localStorage.setItem('apexBookings', JSON.stringify(all));
+
+        document.getElementById('patientBookingForm').reset();
+        document.getElementById('successToast').classList.remove('hidden-panel');
+        setTimeout(() => {
+            document.getElementById('successToast').classList.add('hidden-panel');
+            closeBookingModal();
+        }, 2500);
+    }
+
+    // --- Facility Gallery ---
+    function switchGallery(idx) {
+        for (let i = 0; i < 4; i++) {
+            const slide = document.getElementById(`gslide-${i}`);
+            const tab = document.getElementById(`gtab-${i}`);
+            if (i === idx) {
+                slide.classList.remove('hidden-panel');
+                tab.classList.remove('gtab-inactive');
+                tab.classList.add('gtab-active');
+            } else {
+                slide.classList.add('hidden-panel');
+                tab.classList.remove('gtab-active');
+                tab.classList.add('gtab-inactive');
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
